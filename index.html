@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Control Systems: Temperature, Thyroxine & Adrenaline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .interactive-node:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0px rgba(59, 130, 246, 0.5); }
+            100% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shiver {
+            animation: shake 0.2s infinite;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-sm border-b sticky-nav">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-end items-center gap-4">
+            <nav class="flex gap-4 text-sm font-medium">
+                <a href="#thermoregulation" class="hover:text-blue-500 transition">Temperature</a>
+                <a href="#thyroxine" class="hover:text-blue-500 transition">Thyroxine</a>
+                <a href="#adrenaline" class="hover:text-blue-500 transition">Adrenaline</a>
+                <a href="#knowledge-check" class="bg-blue-600 text-white px-4 py-1 rounded-full hover:bg-blue-700 transition">Knowledge Check</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- Introduction Section -->
+        <section class="text-center space-y-4">
+            <h2 class="text-[30px] font-extrabold text-slate-900 tracking-tight">Controlling Temperature, Thyroxine & Adrenaline</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">Learn how your body maintains homeostasis through complex feedback loops and hormonal responses.</p>
+            
+            <div class="grid md:grid-cols-3 gap-4 pt-6">
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <h3 class="font-bold text-blue-700">Temperature</h3>
+                    <p class="text-sm">Maintaining 37°C for enzyme function.</p>
+                </div>
+                <div class="bg-teal-50 p-4 rounded-xl border border-teal-100">
+                    <h3 class="font-bold text-teal-700">Thyroxine</h3>
+                    <p class="text-sm">Controlling basal metabolic rate.</p>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-xl border border-orange-100">
+                    <h3 class="font-bold text-orange-700">Adrenaline</h3>
+                    <p class="text-sm">Preparing for 'Fight or Flight'.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Thermoregulation -->
+        <section id="thermoregulation" class="space-y-6 scroll-mt-20">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-8 bg-blue-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold">1. Thermoregulation</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="card p-6 space-y-4">
+                    <p class="leading-relaxed">Internal body temperature must be kept between <strong>36°C - 38°C</strong>. This ensures optimal enzyme activity for all chemical reactions in your body.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+                            <h4 class="font-bold text-red-700">When Too Hot</h4>
+                            <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 mt-2">
+                                <li><strong>Vasodilation:</strong> Blood vessels dilate, bringing more blood to the surface to lose heat.</li>
+                                <li><strong>Sweating:</strong> Sweat glands produce sweat; evaporation removes heat energy.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                            <h4 class="font-bold text-blue-700">When Too Cold</h4>
+                            <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 mt-2">
+                                <li><strong>Vasoconstriction:</strong> Blood vessels constrict to keep warm blood away from the surface.</li>
+                                <li><strong>Shivering:</strong> Muscles contract rapidly to generate heat energy.</li>
+                                <li><strong>No Sweating:</strong> Glands stop producing moisture.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Thermoregulation Simulation -->
+                <div class="bg-white p-6 rounded-2xl border flex flex-col items-center min-h-[420px] relative overflow-hidden">
+                    <h3 class="text-sm font-bold text-slate-500 mb-6 uppercase tracking-wider">Thermoregulation Simulation</h3>
+                    
+                    <!-- Simulation UI Controls -->
+                    <div class="w-full mb-6 px-4">
+                        <div class="flex justify-between items-end mb-2">
+                            <label class="text-xs font-bold text-slate-700">Adjust Body Temperature</label>
+                            <span id="temp-display" class="text-xl font-bold text-blue-600">37.0°C</span>
+                        </div>
+                        <input type="range" id="temp-slider" min="34" max="40" step="0.1" value="37" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-2 font-medium">
+                            <span>COLD</span>
+                            <span>NORMAL (37°C)</span>
+                            <span>HOT</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Representation: Skin Cross Section -->
+                    <div id="sim-body" class="relative w-full aspect-video bg-orange-50 border-2 border-slate-100 rounded-xl flex items-center justify-center transition-all duration-700 overflow-hidden">
+                        
+                        <!-- Heat/Cold Background Glow -->
+                        <div id="heat-glow" class="absolute inset-0 bg-red-500/0 transition-all duration-700 pointer-events-none"></div>
+                        <div id="cold-glow" class="absolute inset-0 bg-blue-500/0 transition-all duration-700 pointer-events-none"></div>
+
+                        <svg viewBox="0 0 200 100" class="w-full h-full relative z-10 p-2">
+                            <!-- Skin Layers -->
+                            <rect x="0" y="0" width="200" height="20" fill="#fecaca" fill-opacity="0.5" />
+                            <line x1="0" y1="20" x2="200" y2="20" stroke="#f87171" stroke-width="1" stroke-dasharray="2,2" />
+                            <text x="10" y="12" font-size="6" font-weight="bold" fill="#991b1b">SKIN SURFACE</text>
+
+                            <!-- Sweat Gland -->
+                            <path d="M160,20 Q160,50 170,50 Q180,50 180,20" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+                            
+                            <!-- Blood Vessel (Arteriole) -->
+                            <path id="vessel" d="M0,60 L200,60" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" class="transition-all duration-500" />
+                            
+                            <text id="vessel-label" x="100" y="85" text-anchor="middle" font-size="7" font-weight="extrabold" fill="#475569" class="uppercase tracking-tighter">Normal Vessel</text>
+
+                            <!-- Dynamic labels for specific states -->
+                            <text id="shiver-label" x="30" y="85" text-anchor="middle" font-size="6" font-weight="bold" fill="#2563eb" class="opacity-0 transition-opacity duration-300">SHIVERING ACTIVE</text>
+                            <text id="sweat-label" x="170" y="12" text-anchor="middle" font-size="6" font-weight="bold" fill="#3b82f6" class="opacity-0 transition-opacity duration-300">SWEATING ACTIVE</text>
+                        </svg>
+
+                        <!-- Sweat Droplets -->
+                        <div id="sweat-container" class="absolute top-2 right-8 opacity-0 transition-opacity duration-500 z-20 pointer-events-none">
+                            <span class="inline-block animate-bounce text-sm">💧</span>
+                            <span class="inline-block animate-bounce text-sm" style="animation-delay: 0.2s">💧</span>
+                        </div>
+                    </div>
+
+                    <div id="action-text" class="mt-4 text-center px-4 min-h-[40px]">
+                        <p class="text-sm font-bold text-slate-500">Homeostasis: Temperature is stable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Thyroxine -->
+        <section id="thyroxine" class="space-y-6 scroll-mt-20">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-8 bg-teal-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold">2. Metabolic Rate & Thyroxine</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-6 order-2 md:order-1">
+                    <div class="space-y-4">
+                        <p>Thyroxine is a hormone that controls the <strong>Basal Metabolic Rate</strong> (the speed of chemical reactions in the body while at rest).</p>
+                        
+                        <div class="bg-teal-50 p-4 rounded-xl border border-teal-100">
+                            <h4 class="font-bold text-teal-800 mb-2">The Negative Feedback Loop</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-start gap-2">
+                                    <span class="bg-teal-200 text-teal-800 w-5 h-5 flex items-center justify-center rounded-full text-[10px] mt-0.5">1</span>
+                                    <span><strong>Hypothalamus</strong> detects low thyroxine, releases <strong>TRH</strong> (Thyrotropin-Releasing Hormone).</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="bg-teal-200 text-teal-800 w-5 h-5 flex items-center justify-center rounded-full text-[10px] mt-0.5">2</span>
+                                    <span><strong>Pituitary Gland</strong> receives TRH, releases <strong>TSH</strong> (Thyroid-Stimulating Hormone).</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="bg-teal-200 text-teal-800 w-5 h-5 flex items-center justify-center rounded-full text-[10px] mt-0.5">3</span>
+                                    <span><strong>Thyroid Gland</strong> receives TSH, produces <strong>Thyroxine</strong>.</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="bg-teal-200 text-teal-800 w-5 h-5 flex items-center justify-center rounded-full text-[10px] mt-0.5">4</span>
+                                    <span>As thyroxine levels return to normal, they <strong>inhibit</strong> the release of TRH and TSH.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2 bg-white rounded-2xl p-6 border flex items-center justify-center relative min-h-[350px]">
+                    <svg viewBox="0 0 200 240" class="w-full max-w-xs">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+                            </marker>
+                        </defs>
+                        <rect x="50" y="10" width="100" height="30" rx="15" fill="#f1f5f9" stroke="#94a3b8" />
+                        <text x="100" y="30" text-anchor="middle" font-size="10" font-weight="bold">Hypothalamus</text>
+                        <rect x="50" y="80" width="100" height="30" rx="15" fill="#f1f5f9" stroke="#94a3b8" />
+                        <text x="100" y="100" text-anchor="middle" font-size="10" font-weight="bold">Pituitary</text>
+                        <rect x="50" y="150" width="100" height="30" rx="15" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2" />
+                        <text x="100" y="170" text-anchor="middle" font-size="10" font-weight="bold">Thyroid Gland</text>
+                        <line x1="100" y1="40" x2="100" y2="73" stroke="#64748b" marker-end="url(#arrowhead)" />
+                        <text x="105" y="60" font-size="9" fill="#0d9488">TRH (+)</text>
+                        <line x1="100" y1="110" x2="100" y2="143" stroke="#64748b" marker-end="url(#arrowhead)" />
+                        <text x="105" y="130" font-size="9" fill="#0d9488">TSH (+)</text>
+                        <path d="M150,165 C180,165 180,25 157,25" fill="none" stroke="#ef4444" stroke-dasharray="4" marker-end="url(#arrowhead)" />
+                        <text x="160" y="100" font-size="8" fill="#ef4444" transform="rotate(-90 160,100)">Inhibition (-)</text>
+                        <text x="110" y="200" text-anchor="middle" font-size="9" fill="#0d9488" font-weight="bold">Thyroxine</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Adrenaline -->
+        <section id="adrenaline" class="space-y-6 scroll-mt-20">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-8 bg-orange-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold">3. Adrenaline Control</h2>
+            </div>
+
+            <div class="card p-6 border-l-8 border-orange-400">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <p>Unlike thyroxine, adrenaline production is <strong>not</strong> a simple negative feedback mechanism. It is released by the <strong>adrenal glands</strong> (located above the kidneys) in response to stress or fear, preparing the body for <strong>'fight or flight'</strong>.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3 bg-orange-50 rounded-lg flex items-center gap-3">
+                                <span class="text-orange-500">❤️</span>
+                                <span class="text-xs font-semibold">Increased Heart Rate</span>
+                            </div>
+                            <div class="p-3 bg-orange-50 rounded-lg flex items-center gap-3">
+                                <span class="text-orange-500">🫁</span>
+                                <span class="text-xs font-semibold">Increased Breathing</span>
+                            </div>
+                            <div class="p-3 bg-orange-50 rounded-lg flex items-center gap-3">
+                                <span class="text-orange-500">⚡</span>
+                                <span class="text-xs font-semibold">Glycogen to Glucose</span>
+                            </div>
+                            <div class="p-3 bg-orange-50 rounded-lg flex items-center gap-3">
+                                <span class="text-orange-500">🏃</span>
+                                <span class="text-xs font-semibold">Ready for Action</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 bg-white p-3 rounded-lg border border-dashed">
+                            <strong>Note:</strong> Adrenaline increases respiration rate to provide rapid energy for muscle contraction.
+                        </p>
+                    </div>
+                    <div class="flex justify-center">
+                        <div class="relative w-48 h-48">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-20 bg-orange-200 rounded-full relative transform rotate-12">
+                                        <div class="absolute top-0 left-2 w-8 h-4 bg-orange-500 rounded-t-full shadow-lg pulse"></div>
+                                        <div class="absolute -top-6 left-2 text-[10px] font-bold text-orange-700">Adrenal Gland</div>
+                                    </div>
+                                    <div class="w-12 h-20 bg-orange-200 rounded-full relative transform -rotate-12">
+                                        <div class="absolute top-0 right-2 w-8 h-4 bg-orange-500 rounded-t-full shadow-lg pulse"></div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-xs font-bold text-slate-400">Kidneys</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Section -->
+        <section id="knowledge-check" class="space-y-6 scroll-mt-20 pb-20">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-8 bg-green-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold">Progress Checks</h2>
+            </div>
+            
+            <div class="grid gap-6">
+                <!-- Short Answer Questions -->
+                <div class="card p-6 space-y-6">
+                    <h3 class="text-lg font-bold text-slate-700 border-b pb-2">Short Answer Checks</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold">1. What is thermoregulation?</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="q1-input" class="flex-1 p-2 border rounded-lg text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="Enter your answer...">
+                                <button onclick="checkShortAnswer(1)" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-700">Check</button>
+                            </div>
+                            <div id="q1-feedback" class="text-xs mt-1 min-h-[1.5rem]"></div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold">2. Describe the function of thyroxine.</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="q2-input" class="flex-1 p-2 border rounded-lg text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="Enter your answer...">
+                                <button onclick="checkShortAnswer(2)" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-700">Check</button>
+                            </div>
+                            <div id="q2-feedback" class="text-xs mt-1 min-h-[1.5rem]"></div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold">3. Describe how the body responds to low thyroxine levels.</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="q3-input" class="flex-1 p-2 border rounded-lg text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="Enter your answer...">
+                                <button onclick="checkShortAnswer(3)" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-700">Check</button>
+                            </div>
+                            <div id="q3-feedback" class="text-xs mt-1 min-h-[1.5rem]"></div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold">4. Explain the functions of adrenaline.</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="q4-input" class="flex-1 p-2 border rounded-lg text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="Enter your answer...">
+                                <button onclick="checkShortAnswer(4)" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-700">Check</button>
+                            </div>
+                            <div id="q4-feedback" class="text-xs mt-1 min-h-[1.5rem]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 Mark Question -->
+                <div class="card p-6 space-y-4">
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <h3 class="text-lg font-bold text-slate-700">Extended Response Task</h3>
+                        <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold">[ 6 MARKS ]</span>
+                    </div>
+                    <p class="text-sm italic">Explain how high and low temperature are controlled in the body.</p>
+                    <textarea id="q5-input" rows="6" class="w-full p-4 border rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Structure your answer by explaining both high temperature and low temperature responses..."></textarea>
+                    <div class="flex justify-between items-center">
+                        <button onclick="checkSixMarker()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700">Mark Answer</button>
+                        <div id="q5-score" class="font-bold text-indigo-600"></div>
+                    </div>
+                    <div id="q5-feedback" class="text-sm p-4 rounded-xl hidden border border-dashed"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
+        <div class="max-w-5xl mx-auto px-4">
+            <p>&copy; 2024. Supporting Biology Learning.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Thermoregulation Simulation Logic ---
+        const tempSlider = document.getElementById('temp-slider');
+        const tempDisplay = document.getElementById('temp-display');
+        const simBody = document.getElementById('sim-body');
+        const vessel = document.getElementById('vessel');
+        const vesselLabel = document.getElementById('vessel-label');
+        const sweatLayer = document.getElementById('sweat-container');
+        const actionText = document.getElementById('action-text');
+        const heatGlow = document.getElementById('heat-glow');
+        const coldGlow = document.getElementById('cold-glow');
+        const shiverLabel = document.getElementById('shiver-label');
+        const sweatLabel = document.getElementById('sweat-label');
+
+        tempSlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            tempDisplay.innerText = val.toFixed(1) + "°C";
+
+            simBody.classList.remove('shiver');
+            sweatLayer.style.opacity = "0";
+            shiverLabel.style.opacity = "0";
+            sweatLabel.style.opacity = "0";
+            heatGlow.style.backgroundColor = "rgba(239, 68, 68, 0)";
+            coldGlow.style.backgroundColor = "rgba(59, 130, 246, 0)";
+
+            if (val > 37.5) {
+                const intensity = (val - 37.5) / 2.5;
+                vessel.setAttribute('d', 'M0,35 L200,35');
+                vessel.style.strokeWidth = 4 + (intensity * 10); 
+                vessel.style.stroke = "#ef4444";
+                vesselLabel.innerText = "Vasodilation";
+                vesselLabel.setAttribute('y', '55');
+                vesselLabel.style.fill = "#b91c1c";
+                sweatLayer.style.opacity = intensity; 
+                sweatLabel.style.opacity = intensity > 0.5 ? "1" : "0";
+                heatGlow.style.backgroundColor = `rgba(239, 68, 68, ${intensity * 0.4})`;
+                actionText.innerHTML = `<p class="text-sm font-bold text-red-600 uppercase">Vasodilation active</p>`;
+            } else if (val < 36.5) {
+                const intensity = (36.5 - val) / 2.5;
+                vessel.setAttribute('d', 'M0,80 L200,80');
+                vessel.style.strokeWidth = Math.max(1, 4 - (intensity * 3));
+                vessel.style.stroke = "#f87171";
+                vesselLabel.innerText = "Vasoconstriction";
+                vesselLabel.setAttribute('y', '95');
+                vesselLabel.style.fill = "#1e40af";
+                simBody.classList.add('shiver'); 
+                shiverLabel.style.opacity = intensity > 0.5 ? "1" : "0";
+                coldGlow.style.backgroundColor = `rgba(59, 130, 246, ${intensity * 0.4})`;
+                actionText.innerHTML = `<p class="text-sm font-bold text-blue-600 uppercase">Vasoconstriction & Shivering</p>`;
+            } else {
+                vessel.setAttribute('d', 'M0,60 L200,60');
+                vessel.style.strokeWidth = 4;
+                vessel.style.stroke = "#ef4444";
+                vesselLabel.innerText = "Normal Vessel";
+                vesselLabel.setAttribute('y', '85');
+                vesselLabel.style.fill = "#475569";
+                actionText.innerHTML = `<p class="text-sm font-bold text-slate-500">Homeostasis: Temperature is stable.</p>`;
+            }
+        });
+
+        // --- Progress Check Logic ---
+        function checkShortAnswer(qNum) {
+            const input = document.getElementById(`q${qNum}-input`).value.toLowerCase();
+            const feedback = document.getElementById(`q${qNum}-feedback`);
+            let isCorrect = false;
+            let msg = "";
+
+            if (qNum === 1) {
+                if (input.includes("control") && (input.includes("temperature") || input.includes("temp"))) {
+                    isCorrect = true;
+                    msg = "Correct! It is the control of internal body temperature.";
+                } else {
+                    msg = "Think about what is being controlled and what parameter (temp).";
+                }
+            } else if (qNum === 2) {
+                if (input.includes("metabolic") && (input.includes("rate") || input.includes("speed"))) {
+                    isCorrect = true;
+                    msg = "Correct! Thyroxine controls the basal metabolic rate.";
+                } else {
+                    msg = "Mention 'metabolic rate' in your answer.";
+                }
+            } else if (qNum === 3) {
+                if ((input.includes("trh") || input.includes("tsh")) && input.includes("thyroid")) {
+                    isCorrect = true;
+                    msg = "Great! Low thyroxine triggers TRH/TSH release to stimulate the thyroid.";
+                } else {
+                    msg = "Mention the hormones involved (TRH or TSH) and the gland.";
+                }
+            } else if (qNum === 4) {
+                if (input.includes("heart") || input.includes("breathing") || input.includes("glucose")) {
+                    isCorrect = true;
+                    msg = "Correct! Adrenaline increases heart rate, breathing, and blood glucose.";
+                } else {
+                    msg = "Try to mention one specific physical change (e.g., heart rate).";
+                }
+            }
+
+            feedback.innerText = msg;
+            feedback.className = `text-xs mt-1 font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}`;
+        }
+
+        function checkSixMarker() {
+            const text = document.getElementById('q5-input').value.toLowerCase();
+            const feedbackArea = document.getElementById('q5-feedback');
+            const scoreArea = document.getElementById('q5-score');
+            
+            let points = 0;
+            let keywordsFound = [];
+            
+            if (text.includes("vasodilation") || text.includes("dilate")) { points++; keywordsFound.push("vasodilation"); }
+            if (text.includes("sweat") || text.includes("evaporate")) { points++; keywordsFound.push("sweating"); }
+            if (text.includes("hypothalamus") || text.includes("thermoregulatory centre")) { points++; keywordsFound.push("control centre"); }
+            if (text.includes("vasoconstriction") || text.includes("constrict")) { points++; keywordsFound.push("vasoconstriction"); }
+            if (text.includes("shiver") || text.includes("contraction")) { points++; keywordsFound.push("shivering"); }
+            if (text.includes("insulate") || text.includes("piloerection") || text.includes("less heat lost")) { points++; keywordsFound.push("heat conservation"); }
+
+            points = Math.min(6, points);
+            scoreArea.innerText = `Mark: ${points}/6`;
+            feedbackArea.classList.remove('hidden');
+            
+            let feedbackMsg = `<strong>Key concepts used:</strong> ${keywordsFound.length > 0 ? keywordsFound.join(", ") : "None detected"}. <br><br>`;
+            
+            if (points < 3) {
+                feedbackMsg += "Try to describe specific processes like vasodilation (widening) or vasoconstriction (narrowing) of blood vessels.";
+            } else if (points < 6) {
+                feedbackMsg += "Good detail. To reach 6 marks, ensure you've explained both how the body loses heat and how it generates/conserves it.";
+            } else {
+                feedbackMsg += "Excellent! You've covered all the major mechanisms for temperature control.";
+            }
+
+            feedbackArea.innerHTML = feedbackMsg;
+            feedbackArea.className = `text-sm p-4 rounded-xl border border-dashed ${points >= 4 ? 'bg-green-50 border-green-200' : 'bg-slate-50 border-slate-200'}`;
+        }
+    </script>
+</body>
+</html>
